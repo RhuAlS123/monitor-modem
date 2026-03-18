@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Configurações de Rede</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/config_style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">NET Monitor</div>
+        <nav>
+            <a href="/config" class="nav-item">
+                <span class="icon">📊</span> Monitor Real-Time
+            </a>
+            <a href="/relatorio" class="nav-item">
+                <span class="icon">📜</span> Histórico de Logs
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            Status: <span id="server-status">Online</span>
+        </div>
+
+</div>
+
+    <div class="container">
+        <h2>Painel de Controle</h2>
+        
+        <div class="config-box">
+            <label>Servidor para teste (URL):</label>
+            <input type="text" id="url-target" value="https://www.google.com/favicon.ico">
+            
+            <label>Limite de Alerta (ms):</label>
+            <input type="number" id="limit-ms" value="100">
+            
+            <button onclick="iniciarMonitoramento()">Salvar e Iniciar</button>
+        </div>
+
+        <div class="monitor-live">
+            <div id="status-icon">⚪</div>
+            <h1 id="ping-txt">0 ms</h1>
+        </div>
+
+        <canvas id="meuGrafico"></canvas>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/motor_browser.js') }}"></script>
+</body>
+</html>

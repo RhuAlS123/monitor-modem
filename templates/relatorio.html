@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Histórico de Conexão</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/relatorio.css') }}">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">NET Monitor</div>
+        <nav>
+            <a href="/config" class="nav-item">
+                <span class="icon">📊</span> Monitor Real-Time
+            </a>
+            <a href="/relatorio" class="nav-item">
+                <span class="icon">📜</span> Histórico de Logs
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            Status: <span id="server-status">Online</span>
+        </div>
+</div>
+
+    <div class="container">
+        <nav>
+            <a href="/config">← Voltar para o Monitor</a>
+        </nav>
+        
+        <h2>Relatórios de Latência</h2>
+        
+        <div class="acoes">
+            <button onclick="baixarCSV()" class="btn-download">Baixar CSV</button>
+            <button onclick="limparHistorico()" class="btn-limpar">Limpar Tudo</button>
+        </div>
+
+        <table id="tabela-logs">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Hora</th>
+                    <th>Ping (ms)</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="corpo-tabela">
+                </tbody>
+        </table>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/relatorio.js') }}"></script>
+</body>
+</html>
