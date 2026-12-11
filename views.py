@@ -1,13 +1,18 @@
+import os
+
 from flask import render_template
 from main import app
 import requests
 
 # funcao enviar mensagem telegram
 def enviar_telegram(mensagem):
-   token = "8547526805:AAHmGFVSX07ED0u1WPVmIYGjbrU91hD_UJs"
-   chat_id = "8548206721"
-   url = f"https://api.telegram.org/bot{token}/sendMessage?chat_id={chat_id}&text={mensagem}"
-   requests.get(url, timeout=5)
+   token = os.getenv("TELEGRAM_TOKEN")
+   chat_id = os.getenv("TELEGRAM_CHAT_ID")
+   if not token or not chat_id:
+      print("TELEGRAM_TOKEN/TELEGRAM_CHAT_ID não configurados; alerta não enviado.")
+      return
+   url = f"https://api.telegram.org/bot{token}/sendMessage"
+   requests.get(url, params={"chat_id": chat_id, "text": mensagem}, timeout=5)
 
 
 @app.route ("/", methods=["GET"])
